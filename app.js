@@ -20,19 +20,11 @@ const pool= mysql2.createPool({
 // Create an instance of an Express application
 const app = express();
 
-app.use(express.static('pages'));
-
-
-// Define the port number where our server will listen
-const PORT = 3007;
-const jobs=[];
-app.use(express.urlencoded({ extended: true}));
-
 app.use(session({
     secret: process.env.SESSION_SECRET,
     resave: false,
     saveUninitialized: false,
-    cookie: { maxAge: 1000 * 60 * 60}
+     cookie: { maxAge: 1000 * 60 * 60}
 }));
 
 function requireLogin(req, res, next){
@@ -42,6 +34,17 @@ function requireLogin(req, res, next){
         res.redirect('/login');
     }
 }
+
+
+
+
+// Define the port number where our server will listen
+const PORT = 3007;
+const jobs=[];
+
+app.use(express.static('pages'));
+
+app.use(express.urlencoded({ extended: true}));
 
 
 app.set('view engine', 'ejs');
@@ -80,7 +83,8 @@ app.post('/login', (req, res) => {
     const username = req.body.username;
     const password = req.body.password;
 
-    if(username === process.env.ADMIN_USER && password === process.env.ADMIN_PASSWORD) {
+    if(username === process.env.ADMIN_USER && 
+        password === process.env.ADMIN_PASSWORD) {
         req.session.loggedIn = true;
 
         res.redirect('/post-form');

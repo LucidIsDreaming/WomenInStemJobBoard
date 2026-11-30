@@ -39,7 +39,7 @@ fieldset{
 
 .login-error {
     color: darkred;
-    display: none;
+    font-weight: bold;
 }
 
 
