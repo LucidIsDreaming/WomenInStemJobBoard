@@ -116,9 +116,6 @@ app.post('/submit-job', requireLogin ,  async(req, res) => {
     const job = req.body;
    job['timestamp'] = new Date();
     console.log(job);
-   
-   //jobs.push(job);
-
    const sql = `INSERT INTO jobs (jobTitle, companyName, tradeArea, location, method, internMethod, 
    datePosted, expDate, appUrl)
    VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?)`;
