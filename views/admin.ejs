@@ -7,30 +7,21 @@
     <link rel="stylesheet" href="styles/admin.css">
     <div id="main">
         <div id="header">
-
-            <form id="log-in" action="/post-form" method="get">
             <h1>Administration Log In</h1>
             
         </div>
-        <fieldset>
-            <legend>Log In</legend>
+        <% if (error) {%>
+            <p class="login-error"><%= error %></p>
+        <% } %>
+        <form action="/admin" method="post"></form>
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" required>
 
-            <!-- User name -->
-            <label for="username"> Username</label>
-            <input type="text" id="username" name="username">
-            <span class="err" id="err-user">Username is Required </span>
-            
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" required>
 
-            <!-- Password -->
-            <label for="password"> Password</label>
-            <input type="text" id="password" name="password">
-            <span class="err" id="err-password">Password is Required </span>
-
-        </fieldset>
-        
-        <button type="submit" id="log-in-button">Log In</button>
-        
-    </div>
+            <button type="submit" id="log-in-button">Log In</button>
     </form>
+    </div>
 </body>
 </html>

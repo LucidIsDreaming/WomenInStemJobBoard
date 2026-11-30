@@ -2,8 +2,12 @@
 import express from 'express';
 import mysql2 from 'mysql2';
 import dotenv from 'dotenv';
+import session from 'express-session';
 
 dotenv. config();
+
+console.log('Admin user:', process.env.ADMIN_USER);
+console.log('Session secret loaded:', Boolean(process.env.SESSION_SECRET));
 
 const pool= mysql2.createPool({
     host: process.env.DB_HOST,
@@ -23,6 +27,22 @@ app.use(express.static('pages'));
 const PORT = 3007;
 const jobs=[];
 app.use(express.urlencoded({ extended: true}));
+
+app.use(session({
+    secret: process.env.SESSION_SECRET,
+    resave: false,
+    saveUninitialized: false,
+    cookie: { maxAge: 1000 * 60 * 60}
+}));
+
+function requireLogin(req, res, next){
+    if (req.session.loggedIn) {
+        next();
+    } else {
+        res.redirect('/login');
+    }
+}
+
 
 app.set('view engine', 'ejs');
 
@@ -51,14 +71,39 @@ try {
 
 });
 
-app.get('/post-form', (req, res) => {
+app.get('/login', (req, res) => {
+    res.render('login', {error: null});
+    
+});
+
+app.post('/login', (req, res) => {
+    const username = req.body.username;
+    const password = req.body.password;
+
+    if(username === process.env.ADMIN_USER && password === process.env.ADMIN_PASSWORD) {
+        req.session.loggedIn = true;
+
+        res.redirect('/post-form');
+    }else{
+        res.render('login', {error: 'Invalid username or password.'});
+    }
+});
+
+
+app.get('/logout', (req, res) => {
+    req.session.destroy (() => {
+        res.redirect('/login');
+    });
+});
+
+app.get('/post-form', requireLogin, (req, res) => {
 
 
      res.render('job-posting-form');
 
 });
 
-// app.get('/confirmation', (req, res) => {
+// app.get('/confirmation', requireLogin (req, res) => {
 
 
 //      res.render('confirmation');
@@ -66,11 +111,7 @@ app.get('/post-form', (req, res) => {
 // });
 
 
-
-
-
-
-app.post('/submit-job', async(req, res) => {
+app.post('/submit-job', requireLogin ,  async(req, res) => {
     //console.log(req.body);
     const job = req.body;
    job['timestamp'] = new Date();
@@ -102,11 +143,9 @@ const [result] = await pool.execute(sql, params);
    
 });
 
-app.get('/admin', (req, res) => {
-    res.render('admin');
-});
 
-app.get('/admin-data', async(req,res) => {
+
+app.get('/admin-data', requireLogin, async(req,res) => {
     try{
         const [jobs]= await pool.query('SELECT * FROM jobs');
         console.log(jobs);
