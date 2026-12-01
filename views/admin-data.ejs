@@ -12,13 +12,14 @@
     <link rel="stylesheet" href="https://cdn.datatables.net/3.1.4/css/dataTables.dataTables.min.css">
     <!--favicon-->
     <link rel="icon" href="images/admin-favicon.png">
+    <link rel= "stylesheet" href= "styles/confirm.css">
 </head>
 
 <!-- admin data  -->
 <body>
         <h1>Jobs Posted</h1>
 
-        <a href="/logout">Log Out</a>
+        <a href="/logout" class="confirm-button">Log Out</a>
 
     <table id = "jobs-table" class = "display">
         <thead>
@@ -57,7 +58,7 @@
         });
     </script>
 
-    <a href="/" class = "main-button">Back to Job Postings</a>
-    
+    <a href="/" class = "confirm-button">Back to Job Postings</a>
+     <a href="/post-form" class="confirm-button">Post a Job</a>
 </body>
 </html>

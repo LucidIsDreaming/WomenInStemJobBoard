@@ -94,7 +94,7 @@ app.post('/login', (req, res) => {
 
 app.get('/logout', (req, res) => {
     req.session.destroy (() => {
-        res.redirect('/');
+        res.redirect('/login');
     });
 });
 
@@ -105,17 +105,17 @@ app.get('/post-form', requireLogin, (req, res) => {
 
 });
 
-// app.get('/confirmation', requireLogin (req, res) => {
+app.get('/confirmation', requireLogin, (req, res) => {
 
 
-//      res.render('confirmation');
+     res.render('confirmation');
 
-// });
+});
 
 
 app.post('/submit-job', requireLogin ,  async(req, res) => {
     try{
-    //console.log(req.body);
+    
     const job = req.body;
    job['timestamp'] = new Date();
     console.log(job);
@@ -151,7 +151,7 @@ const [result] = await pool.execute(sql, params);
 app.get('/admin-data', requireLogin, async(req,res) => {
     try{
         const [jobs]= await pool.query('SELECT * FROM jobs');
-        console.log(jobs);
+        
         res.render('admin-data', {jobs});
     } catch(err){
         console.error('Database error: ', err);
