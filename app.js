@@ -116,6 +116,7 @@ app.get('/post-form', requireLogin, (req, res) => {
 
 
 app.post('/submit-job', requireLogin ,  async(req, res) => {
+    try{
     //console.log(req.body);
     const job = req.body;
    job['timestamp'] = new Date();
@@ -124,7 +125,7 @@ app.post('/submit-job', requireLogin ,  async(req, res) => {
    datePosted, expDate, appUrl)
    VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?)`;
 
-//CREATE AN ARRAY OD PARAMETERS FROM ORDER DATA
+//CREATE AN ARRAY OD PARAMETERS FROM JOB DATA
 const params =[
     job.jobTitle,
     job.companyName,
@@ -141,6 +142,10 @@ const [result] = await pool.execute(sql, params);
 
    //Display confirmation page
    res.render('confirmation',{job});
+
+} catch (err){
+
+}
    
 });
 
