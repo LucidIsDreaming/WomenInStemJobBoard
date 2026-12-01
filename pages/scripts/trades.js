@@ -29,11 +29,7 @@ document.getElementById("job-form").onsubmit = () => {
         isValid = false;
     }
 
-    let date = document.getElementById("date-posted").value.trim();
-    if (date === "") {
-        document.getElementById("err-date").style.display = "block";
-        isValid = false;
-    }
+    
 
     let exp_date = document.getElementById("exp-date").value.trim();
     if (exp_date === "") {
