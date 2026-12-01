@@ -128,8 +128,8 @@ const params =[
     job.companyName,
     job.tradeArea,
     job.location,
-    job.method,
-    job.internMethod,
+    job.method || '',
+    job.internMethod || '',
     job.expDate,
     job.appUrl
 ];
