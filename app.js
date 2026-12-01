@@ -96,7 +96,7 @@ app.post('/login', (req, res) => {
 
 app.get('/logout', (req, res) => {
     req.session.destroy (() => {
-        res.redirect('/home');
+        res.redirect('/');
     });
 });
 
@@ -121,9 +121,8 @@ app.post('/submit-job', requireLogin ,  async(req, res) => {
     const job = req.body;
    job['timestamp'] = new Date();
     console.log(job);
-   const sql = `INSERT INTO jobs (jobTitle, companyName, tradeArea, location, method, internMethod, 
-   datePosted, expDate, appUrl)
-   VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?)`;
+   const sql = `INSERT INTO jobs (jobTitle, companyName, tradeArea, location, method, internMethod, expDate, appUrl)
+   VALUES(?, ?, ?, ?, ?, ?, ?, ?)`;
 
 //CREATE AN ARRAY OD PARAMETERS FROM JOB DATA
 const params =[
@@ -133,7 +132,6 @@ const params =[
     job.location,
     job.method,
     job.internMethod,
-    job.datePosted,
     job.expDate,
     job.appUrl
 ];

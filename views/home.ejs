@@ -32,7 +32,6 @@
                 <th>Location</th>
                 <th>Part time or full time</th>
                 <th>Internship</th>
-                <th>Date Posted</th>
                 <th>Expiration Date</th>
                 <th>Application URL</th>
             </tr>
@@ -51,7 +50,6 @@
                 <td><%= job.location %></td>
                 <td><%= job.method %></td>
                 <td><%= job.internMethod %></td>
-                <td><%= job.datePosted.toLocaleDateString() %></td>
                 <td><%= job.expDate.toLocaleDateString() %>
                 <% if (job.expDate <= threeDaysFromNow) { %>
                     <span class="exp-soon">Expiring Soon!</span>
@@ -72,7 +70,7 @@
         });
     </script>
    
-   <a href="/login" id="admin-button">Admin Page</a>
+   <a href="/post-form" id="admin-button">Admin Page</a>
 </body>
 </html>
 
