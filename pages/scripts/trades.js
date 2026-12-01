@@ -28,19 +28,6 @@ document.getElementById("job-form").onsubmit = () => {
         document.getElementById("err-location").style.display = "block";
         isValid = false;
     }
-    let typeSelected = false;
-    let job_type = document.getElementsByName("method");
-    for(let i = 0; i < job_type.length; i++){
-        if(job_type[i].checked){
-        typeSelected = true;
-        }
-    }
-
-    if(!typeSelected){
-        document.getElementById("err-internship-or-job").style.display = "block";
-        isValid = false;
-    }
-
 
     let date = document.getElementById("date-posted").value.trim();
     if (date === "") {
