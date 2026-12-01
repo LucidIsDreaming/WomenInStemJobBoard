@@ -8,7 +8,7 @@
     display: none;
 }
 
-#form-body{
+form{
      background-color: white;
     width:75%;
     margin:2rem auto ;
@@ -48,14 +48,15 @@ input[type="text"], input[type=password], select{
     border:1.5px solid lightgray;
     border-radius: 0.25rem;
     height:40px;
-    padding:1rem;
+    margin: 0rem 0rem 1rem 0rem;
+    padding: .75rem;
   
 }
 
 
 
-#submit-button{
-       border: none;
+ button{
+    border: none;
     background-color: rgb(81, 201, 81);
     font-size: 1rem;
     padding:.5rem 1rem;
@@ -66,9 +67,13 @@ input[type="text"], input[type=password], select{
     align-items: center;
 }
 
+button:hover{
+    background-color: darkgreen;
+}
+
 body{
     background-color: rgb(210, 232, 210);
-   
-    margin:0;
+    
+    margin:5rem, 10rem;
     font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
 }
