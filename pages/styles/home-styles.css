@@ -55,13 +55,14 @@ background-color: white;
   padding-right: 20px;
   align-items: center;
   display:inline-block;
-}
-
-#button-td{
-    display: flex;
+      display: flex;
     justify-content: center;
     align-items:center;
     
+}
+
+#button-td{
+
 }
 
 
