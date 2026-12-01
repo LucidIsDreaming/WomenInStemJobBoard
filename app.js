@@ -6,8 +6,6 @@ import session from 'express-session';
 
 dotenv. config();
 
-console.log('Admin user:', process.env.ADMIN_USER);
-console.log('Session secret loaded:', Boolean(process.env.SESSION_SECRET));
 
 const pool= mysql2.createPool({
     host: process.env.DB_HOST,
@@ -142,7 +140,8 @@ const [result] = await pool.execute(sql, params);
    res.render('confirmation',{job});
 
 } catch (err){
-
+     console.error('Job was not submitted:', err);
+        res.status(500).send('Job was not sumbmitted: ' + err.message);
 }
    
 });
