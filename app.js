@@ -144,7 +144,8 @@ const [result] = await pool.execute(sql, params);
    res.render('confirmation',{job});
 
 } catch (err){
-
+     console.error('Job was not submitted:', err);
+        res.status(500).send('Job was not sumbmitted: ' + err.message);
 }
    
 });
