@@ -37,12 +37,7 @@ document.getElementById("job-form").onsubmit = () => {
     }
 
     if(!typeSelected){
-        document.getElementById("err-type").style.display = "block";
-        isValid = false;
-    }
-
-    if(!typeSelected){
-        document.getElementById("err-internship").style.display = "block";
+        document.getElementById("err-internship-or-job").style.display = "block";
         isValid = false;
     }
 
