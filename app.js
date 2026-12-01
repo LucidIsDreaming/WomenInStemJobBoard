@@ -151,7 +151,7 @@ const [result] = await pool.execute(sql, params);
 app.get('/admin-data', requireLogin, async(req,res) => {
     try{
         const [jobs]= await pool.query('SELECT * FROM jobs');
-        // console.log(jobs);
+        
         res.render('admin-data', {jobs});
     } catch(err){
         console.error('Database error: ', err);
