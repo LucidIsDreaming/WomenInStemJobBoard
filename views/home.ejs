@@ -18,10 +18,20 @@
             <h1>Trades</h1>
             <h3>Job Board</h3>
             </div>
-            <div>
+            <div class="button-container">
                  <p><a href="https://www.greenriver.edu/students/academics/areas-of-interest/program-maps/trades-industrial-tech-aviation-natural-resources/index.html" target="_blank" id="grc-button">GRC Trades</a></p>
+
+                 <select id="trades" name="trades">
+                <option value="none"> --Select a Trade-- </option>
+                <option value="Welding"> Welding</option>
+                <option value="Automotive">Automotive</option>
+                <option value="Carpentry">Carpentry</option>
+                <option value="Manufacturing">Manufacturing</option>
+                <option value="Mechatronics">Mechatronics</option>
+                </select>
             </div>
         </div>
+        
     </div>
     <table id="home-table" class="display">
         <thead>
@@ -62,13 +72,22 @@
         </tbody>
     </table>
 
-    
-    <script>
-        new DataTable('#home-table', {
-            responsive: true,
-            order: [[6, 'asc']]
-        });
-    </script>
+    <<script>
+  const table = new DataTable('#home-table', {
+    responsive: true,
+    order: [[6, 'asc']]
+  });
+
+  document.getElementById('trades').addEventListener('change', function () {
+    const trade = this.value;
+
+    if (trade === 'none') {
+      table.column(2).search('').draw();          // show everything
+    } else {
+      table.column(2).search('^' + trade + '$', { regex: true, smart: false }).draw();
+    }
+  });
+</script>
    
    <a href="/post-form" id="admin-button">Admin Login</a>
 </body>
