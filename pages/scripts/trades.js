@@ -30,12 +30,13 @@ document.getElementById("job-form").onsubmit = () => {
     }
 
     
-
+    
     let exp_date = document.getElementById("exp-date").value.trim();
     if (exp_date === "") {
         document.getElementById("err-exp").style.display = "block";
         isValid = false;
     }
+
 
     let url = document.getElementById("app-url").value.trim();
    if (url === "" || !url.startsWith("https://")) {
