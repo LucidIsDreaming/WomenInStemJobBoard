@@ -3,9 +3,9 @@
 
 <head>
   <%- include("partials/head.ejs") %>
-  <link rel="stylesheet" href="styles/post-form.css">
+  
   <script src="scripts/trades.js" defer></script>
-
+  <link rel="stylesheet" href="styles/post-form.css">
   <link rel="icon" href="images/favicon.png">
 
 </head>
@@ -21,7 +21,7 @@
       <fieldset>
 
         <legend>Create a job Post</legend>
-        <a href="/logout">Log Out</a>
+        
 
         <!-- job title -->
         <div class="inputs">
@@ -96,11 +96,14 @@
         </div>
 
         <button type="submit" id="submit-button">Post Job</button>
-        <a href="/admin-data" id="admin-button">Admin Page</a>
       </fieldset>
+
+      <%- include("partials/footer.ejs") %>
+      <a href="/admin-data" id="data-button">Admin Data</a>
     </div>
   </form>
 
+    
 </body>
 
 </html>

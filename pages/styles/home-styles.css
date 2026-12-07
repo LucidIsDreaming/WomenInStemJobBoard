@@ -79,24 +79,7 @@ td {
   padding: 8px;
 }
 
-.button-container {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
 
-#admin-button {
-  background-color: green;
-  color: white;
-  text-decoration: none;
-  border-radius: 5px;
-  text-align: center;
-  padding: 15px;
-  padding-left: 20px;
-  padding-right: 20px;
-  align-items: center;
-  display: inline-block;
-}
 
 #grc-button {
   background-color: green;
@@ -105,6 +88,8 @@ td {
   border-radius: 5px;
   text-align: center;
   padding: 8px 20px;
+  margin-bottom: 20px;
+
 }
 
 select {
@@ -116,6 +101,9 @@ select {
 
 }
 
+#trades{
+    margin-bottom: 20px;
+}
 
 img {
   max-width: 100%;
@@ -127,4 +115,12 @@ img {
   color: red;
   font-weight: bold;
   margin-left: 8px;
+}
+
+.dt-search{
+  margin-top: 20px;
+}
+
+#dt-length-0{
+      margin-top: 20px;
 }

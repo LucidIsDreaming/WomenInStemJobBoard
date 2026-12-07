@@ -71,6 +71,11 @@ a {
     align-items: center;
 }
 
+#submit-button{
+    margin-right: 10px;
+    width: 100px;
+
+}
 
 .inputs {
 

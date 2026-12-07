@@ -13,3 +13,35 @@
     }
 
 }
+
+button,
+a {
+  background-color: green;
+  color: white;
+  text-decoration: none;
+  border-radius: 5px;
+  text-align: center;
+  padding: 15px;
+  padding-left: 20px;
+  padding-right: 20px;
+  margin-bottom: 20px;
+  align-items: center;
+  display: inline-block;
+}
+
+#submit-button{
+    width: 500px;
+
+}
+
+a:hover,
+button:hover {
+    background-color: lightgreen;
+}
+
+.button-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+   margin-bottom: 20px;
+}
