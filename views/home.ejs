@@ -16,7 +16,7 @@
         <img src="images/Green_River_campus_bg.jpg" class="background" alt="a green globe with grass in the background">
         <div class="text-layer">
           <h1>Trades</h1>
-          <h3>Job Board</h3>
+          <h2>Job Board</h2>
         </div>
         <div class="button-container">
           <p><a href="https://www.greenriver.edu/students/academics/areas-of-interest/program-maps/trades-industrial-tech-aviation-natural-resources/index.html" target="_blank" id="grc-button">GRC Trades</a></p>
@@ -66,7 +66,7 @@
           <span class="exp-soon">Expiring Soon!</span>
             <% } %>
           </td>
-          <td><a href="<%= job.appUrl %>" target="_blank" id="apply-button">Apply</a></td>
+          <td><a href="<%= job.appUrl %>" target="_blank" class="apply-button">Apply</a></td>
         </tr>
         <%}%>
             <%}); %>
@@ -95,6 +95,7 @@
     </script>
 
    <%- include("partials/footer.ejs") %>
+   </div>
 </body>
 
 </html>
