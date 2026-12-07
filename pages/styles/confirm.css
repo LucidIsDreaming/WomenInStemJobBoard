@@ -1,6 +1,6 @@
-.confirm-button{
+.confirm-button {
   background-color: green;
-  color:white;
+  color: white;
   text-decoration: none;
   border-radius: 5px;
   text-align: center;
@@ -8,6 +8,6 @@
   padding-left: 20px;
   padding-right: 20px;
   align-items: center;
-  display:inline-block;
+  display: inline-block;
   margin-bottom: 10px;
 }

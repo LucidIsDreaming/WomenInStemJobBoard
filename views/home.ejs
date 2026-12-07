@@ -1,95 +1,102 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-        <%- include("partials/head.ejs") %>
-    <link rel= "stylesheet" href= "styles/home-styles.css">
-    <!-- <script src="scripts/trades.js" defer></script> -->
-      
+  <%- include("partials/head.ejs") %>
+  <link rel="stylesheet" href="styles/home-styles.css">
+  <!-- <script src="scripts/trades.js" defer></script> -->
+
 
 
 </head>
-<body>
-   <div id="main">
-    <div id="header">
-        <div class = "image-layer">
-            <img src="images/green-river.png" class = "logo" alt = "greenriver logo">
-            <img src="images/Green_River_campus_bg.jpg" class = "background" alt = "a green globe with grass in the background">
-            <div class = "text-layer">
-            <h1>Trades</h1>
-            <h3>Job Board</h3>
-            </div>
-            <div class="button-container">
-                 <p><a href="https://www.greenriver.edu/students/academics/areas-of-interest/program-maps/trades-industrial-tech-aviation-natural-resources/index.html" target="_blank" id="grc-button">GRC Trades</a></p>
 
-                 <select id="trades" name="trades">
-                <option value="none"> --Select a Trade-- </option>
-                <option value="Welding"> Welding</option>
-                <option value="Automotive">Automotive</option>
-                <option value="Carpentry">Carpentry</option>
-                <option value="Manufacturing">Manufacturing</option>
-                <option value="Mechatronics">Mechatronics</option>
-                </select>
-            </div>
+<body>
+  <div id="main">
+    <div id="header">
+      <div class="image-layer">
+        <img src="images/green-river.png" class="logo" alt="greenriver logo">
+        <img src="images/Green_River_campus_bg.jpg" class="background" alt="a green globe with grass in the background">
+        <div class="text-layer">
+          <h1>Trades</h1>
+          <h3>Job Board</h3>
         </div>
-        
+        <div class="button-container">
+          <p><a href="https://www.greenriver.edu/students/academics/areas-of-interest/program-maps/trades-industrial-tech-aviation-natural-resources/index.html" target="_blank" id="grc-button">GRC Trades</a></p>
+
+          <select id="trades" name="trades">
+            <option value="none"> --Select a Trade-- </option>
+            <option value="Welding"> Welding</option>
+            <option value="Automotive">Automotive</option>
+            <option value="Carpentry">Carpentry</option>
+            <option value="Manufacturing">Manufacturing</option>
+            <option value="Mechatronics">Mechatronics</option>
+          </select>
+        </div>
+      </div>
+
     </div>
     <table id="home-table" class="display">
-        <thead>
-            <tr>
-                 <th>Job Title</th>
-                <th>Company</th>
-                <th>Trade Area</th>
-                <th>Location</th>
-                <th>Part time or full time</th>
-                <th>Internship</th>
-                <th>Expiration Date</th>
-                <th>Application URL</th>
-            </tr>
-        </thead>
-         <tbody>
-            <% const today = new Date(); 
+      <thead>
+        <tr>
+          <th>Job Title</th>
+          <th>Company</th>
+          <th>Trade Area</th>
+          <th>Location</th>
+          <th>Part time or full time</th>
+          <th>Internship</th>
+          <th>Expiration Date</th>
+          <th>Application URL</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% const today = new Date(); 
             const threeDaysFromNow = new Date();
             threeDaysFromNow.setDate(today.getDate() + 3);
             %>
-            <% jobs.forEach(job => {%>
-            <% if(job.expDate >= today) {%>
-            <tr>
-                <td><%= job.jobTitle %></td>
-                <td><%= job.companyName %> </td>
-                <td><%= job.tradeArea %></td>
-                <td><%= job.location %></td>
-                <td><%= job.method %></td>
-                <td><%= job.internMethod %></td>
-                <td><%= job.expDate.toLocaleDateString() %>
-                <% if (job.expDate <= threeDaysFromNow) { %>
-                    <span class="exp-soon">Expiring Soon!</span>
-                <% } %>
-                </td>
-                <td><a href="<%= job.appUrl %>" target="_blank" id="apply-button">Apply</a></td>             
-                </tr>
-                <%}%>
+        <% jobs.forEach(job => {%>
+        <% if(job.expDate >= today) {%>
+        <tr>
+          <td><%= job.jobTitle %></td>
+          <td><%= job.companyName %> </td>
+          <td><%= job.tradeArea %></td>
+          <td><%= job.location %></td>
+          <td><%= job.method %></td>
+          <td><%= job.internMethod %></td>
+          <td><%= job.expDate.toLocaleDateString() %>
+            <% if (job.expDate <= threeDaysFromNow) { %>
+            <span class="exp-soon">Expiring Soon!</span>
+            <% } %>
+          </td>
+          <td><a href="<%= job.appUrl %>" target="_blank" id="apply-button">Apply</a></td>
+        </tr>
+        <%}%>
             <%}); %>
-        </tbody>
+      </tbody>
     </table>
 
     <script>
-  const table = new DataTable('#home-table', {
-    responsive: true,
-    order: [[6, 'asc']]
-  });
+      const table = new DataTable('#home-table', {
+        responsive: true,
+        order: [
+          [6, 'asc']
+        ]
+      });
 
-  document.getElementById('trades').addEventListener('change', function () {
-    const trade = this.value;
+      document.getElementById('trades').addEventListener('change', function() {
+        const trade = this.value;
 
-    if (trade === 'none') {
-      table.column(2).search('').draw();          // show everything
-    } else {
-      table.column(2).search('^' + trade + '$', { regex: true, smart: false }).draw();
-    }
-  });
-</script>
-   
-   <a href="/post-form" id="admin-button">Admin Login</a>
+        if (trade === 'none') {
+          table.column(2).search('').draw(); // show everything
+        } else {
+          table.column(2).search('^' + trade + '$', {
+            regex: true,
+            smart: false
+          }).draw();
+        }
+      });
+    </script>
+
+    <a href="/post-form" id="admin-button">Admin Login</a>
 </body>
-</html>
 
+</html>

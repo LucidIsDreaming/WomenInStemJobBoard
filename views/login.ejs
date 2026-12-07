@@ -1,31 +1,34 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
- <%- include("partials/head.ejs") %>
-    <link rel="icon" href="images/favicon.png">
-    <script src="scripts/login.js" defer></script>
-    <link rel="stylesheet" href="styles/admin.css">
+  <%- include("partials/head.ejs") %>
+  <link rel="icon" href="images/favicon.png">
+  <script src="scripts/login.js" defer></script>
+  <link rel="stylesheet" href="styles/admin.css">
 </head>
-<body>    
-    <div id="main">
-        <div id="header">
-            <h1>Administration Log In</h1>
-            
-        </div>
-<% if (error) { %>
-            <p class="login-error"><%= error %></p>
-        <% } %>
-        
-            <form action="/login" method="post">
-            <label for="username">Username</label>
-            <input type="text" id="username" name="username" required>
- 
-            <label for="password">Password</label>
-            <input type="password" id="password" name="password" required>
- 
-            <button type="submit">Log In</button>
-        </form>
+
+<body>
+  <div id="main">
+    <div id="header">
+      <h1>Administration Log In</h1>
 
     </div>
+    <% if (error) { %>
+    <p class="login-error"><%= error %></p>
+    <% } %>
+
+    <form action="/login" method="post">
+      <label for="username">Username</label>
+      <input type="text" id="username" name="username" required>
+
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" required>
+
+      <button type="submit">Log In</button>
+    </form>
+
+  </div>
 </body>
+
 </html>

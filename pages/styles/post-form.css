@@ -27,10 +27,10 @@ label {
 
 }
 
-fieldset legend{
+fieldset legend {
     font-weight: bold;
     font-size: 20px;
-    color:darkgreen
+    color: darkgreen
 }
 
 fieldset {
@@ -46,7 +46,8 @@ fieldset {
 }
 
 
-input[type="text"],input[type=date],
+input[type="text"],
+input[type=date],
 select {
     width: 100%;
     border: 1.5px solid lightgray;
@@ -57,9 +58,10 @@ select {
 }
 
 
-button, a{
+button,
+a {
     border: none;
-    background-color:darkgreen;
+    background-color: darkgreen;
     font-size: 1rem;
     padding: .5rem 1rem;
     width: auto;
@@ -84,39 +86,40 @@ body {
 }
 
 
-a:hover, button:hover{
+a:hover,
+button:hover {
     background-color: lightgreen;
 }
 
-@media(max-width:768px){
+@media(max-width:768px) {
 
     #form-body {
-    background-color: white;
-    width: 100%;
-    margin: 2rem auto;
-    padding: 1rem 2rem 2rem 2rem;
-    border-radius: 12px;
-    box-shadow: 2px 2px 5px darkgrey;
-}
+        background-color: white;
+        width: 100%;
+        margin: 2rem auto;
+        padding: 1rem 2rem 2rem 2rem;
+        border-radius: 12px;
+        box-shadow: 2px 2px 5px darkgrey;
+    }
 
-fieldset {
-    border: .5px darkgreen;
-    padding: .5rem;
-    margin-bottom: 1.25rem;
-    
-}
+    fieldset {
+        border: .5px darkgreen;
+        padding: .5rem;
+        margin-bottom: 1.25rem;
 
-input[type="text"],input[type=date],
-select {
-    width: 100%;
-    padding: 1rem;
+    }
 
-}
+    input[type="text"],
+    input[type=date],
+    select {
+        width: 100%;
+        padding: 1rem;
 
-fieldset legend{
-    font-weight: bold;
-    font-size: 20px;
-    color:darkgreen
-}
-}
+    }
 
+    fieldset legend {
+        font-weight: bold;
+        font-size: 20px;
+        color: darkgreen
+    }
+}
