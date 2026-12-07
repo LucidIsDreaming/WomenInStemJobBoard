@@ -80,6 +80,7 @@ td {
 }
 
 
+
 #grc-button {
   background-color: green;
   color: white;
@@ -87,6 +88,8 @@ td {
   border-radius: 5px;
   text-align: center;
   padding: 8px 20px;
+  margin-bottom: 20px;
+
 }
 
 select {
@@ -98,6 +101,9 @@ select {
 
 }
 
+#trades{
+    margin-bottom: 20px;
+}
 
 img {
   max-width: 100%;
@@ -109,4 +115,12 @@ img {
   color: red;
   font-weight: bold;
   margin-left: 8px;
+}
+
+.dt-search{
+  margin-top: 20px;
+}
+
+#dt-length-0{
+      margin-top: 20px;
 }
