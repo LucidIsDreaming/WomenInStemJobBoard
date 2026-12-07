@@ -30,7 +30,7 @@ document.getElementById("job-form").onsubmit = () => {
     }
 
     
-
+    
     let exp_date = document.getElementById("exp-date").value.trim();
     if (exp_date === "") {
         document.getElementById("err-exp").style.display = "block";
