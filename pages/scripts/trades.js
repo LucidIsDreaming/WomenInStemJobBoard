@@ -38,7 +38,7 @@ document.getElementById("job-form").onsubmit = () => {
     }
 
 
-    let url = document.getElementById("app-url").value.trim();
+   let url = document.getElementById("app-url").value.trim();
    if (url === "" || !url.startsWith("https://")) {
     document.getElementById("err-app-url").style.display = "block";
     isValid = false;
