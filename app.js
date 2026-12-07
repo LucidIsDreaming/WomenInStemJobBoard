@@ -25,13 +25,13 @@ app.use(session({
     cookie: { maxAge: 1000 * 60 * 60 }
 }));
 
-function requireLogin(req, res, next) {
-    if (req.session.loggedIn) {
-        next();
-    } else {
-        res.redirect('/login');
-    }
-}
+// function requireLogin(req, res, next) {
+//     // if (req.session.loggedIn) {
+//     //     next();
+//     // } else {
+//     //     res.redirect('/login');
+//     // }
+// }
 
 
 
@@ -98,14 +98,14 @@ app.get('/logout', (req, res) => {
     });
 });
 
-app.get('/post-form', requireLogin, (req, res) => {
+app.get('/post-form', /*requireLogin,*/ (req, res) => {
 
 
     res.render('job-posting-form');
 
 });
 
-app.get('/confirmation', requireLogin, (req, res) => {
+app.get('/confirmation', /*requireLogin,*/ (req, res) => {
 
 
     res.render('confirmation');
@@ -113,7 +113,7 @@ app.get('/confirmation', requireLogin, (req, res) => {
 });
 
 
-app.post('/submit-job', requireLogin, async (req, res) => {
+app.post('/submit-job', /*requireLogin,*/ async (req, res) => {
     try {
 
         const job = req.body;
@@ -148,7 +148,7 @@ app.post('/submit-job', requireLogin, async (req, res) => {
 
 
 
-app.get('/admin-data', requireLogin, async (req, res) => {
+app.get('/admin-data', /*requireLogin,*/ async (req, res) => {
     try {
         const [jobs] = await pool.query('SELECT * FROM jobs');
 
