@@ -79,24 +79,6 @@ td {
   padding: 8px;
 }
 
-.button-container {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-#admin-button {
-  background-color: green;
-  color: white;
-  text-decoration: none;
-  border-radius: 5px;
-  text-align: center;
-  padding: 15px;
-  padding-left: 20px;
-  padding-right: 20px;
-  align-items: center;
-  display: inline-block;
-}
 
 #grc-button {
   background-color: green;
