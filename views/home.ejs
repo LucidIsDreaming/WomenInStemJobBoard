@@ -97,7 +97,8 @@
 
                                document.getElementById('trades').addEventListener('change', function() {
         const trade = this.value;
-
+        
+        //if the trade filter has nothing selected show all jobs
         if (trade === 'none') {
           table.column(2).search('').draw(); // show everything
         } else {
@@ -107,6 +108,7 @@
         }
       });       
         </script>
+        <!-- include the footer  -->
         <%- include("partials/footer.ejs") %>
     </div>
 </body>
