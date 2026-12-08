@@ -60,7 +60,8 @@
           <td><%= job.location %></td>
           <td><%= job.method %></td>
           <td><%= job.internMethod %></td>
-          <td><%= job.expDate.toLocaleDateString() %>
+          <td data-order="<%= job.expDate.getTime() %>">
+            <%= job.expDate.toLocaleDateString() %>
             <% if (job.expDate <= threeDaysFromNow) { %>
               <br>
           <span class="exp-soon">Expiring Soon!</span>
