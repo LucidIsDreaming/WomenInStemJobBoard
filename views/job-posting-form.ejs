@@ -2,108 +2,119 @@
 <html lang="en">
 
 <head>
-  <%- include("partials/head.ejs") %>
-  
-  <script src="scripts/trades.js" defer></script>
-  <link rel="stylesheet" href="styles/post-form.css">
-  <link rel="icon" href="images/favicon.png">
+    <!-- header -->
+    <%- include("partials/head.ejs") %>
+    <!-- js for client side validation  -->
+    <script src="scripts/trades.js" defer></script>
+    <!-- stylesheet -->
+    <link rel="stylesheet" href="styles/post-form.css">
+    <!-- favicon -->
+    <link rel="icon" href="images/favicon.png">
 
 </head>
 
 <body>
-  <form id="job-form" action="/submit-job" method="post">
+    <!-- job posting form -->
+    <!-- submit job information to create a job post using a POST request -->
+    <form id="job-form" action="/submit-job" method="post">
+
+        <div id="form-body">
+            <fieldset>
+
+                <legend>Create a job Post</legend>
 
 
+                <!-- job title -->
+                <div class="inputs">
+                    <span class="err" id="err-job-title">Job Title Required
+                    </span>
+                    <label for="job-title">Job Title:</label>
+                    <input type="text" id="job-title" name="jobTitle">
+                </div>
 
+                <!-- Company name -->
+                <div class="inputs">
+                    <span class="err" id="err-company-name">Company Name
+                        Required</span>
+                    <label for="company-name">Company Name:</label>
+                    <input type="text" id="company-name" name="companyName">
+                </div>
 
-    <!-- contact info -->
-    <div id="form-body">
-      <fieldset>
+                <!-- Trade area -->
+                <div class="inputs">
+                    <span class="err" id="err-trade-area">Trade Program Required
+                    </span>
+                    <label for="trade-area">Trade Area</label>
+                    <select id="trade-area" name="tradeArea">
+                        <option value="none">Choose a trade</option>
+                        <option value="welding">Welding</option>
+                        <option value="automotive">Automotive</option>
+                        <option value="carpentry">Carpentry</option>
+                        <option value="manufacturing">Manufacturing</option>
+                        <option value="mechatronics">Mechatronics</option>
+                    </select>
+                </div>
 
-        <legend>Create a job Post</legend>
-        
+                <!-- location -->
+                <div class="inputs">
+                    <span class="err" id="err-location">Location Required</span>
+                    <label for="location">Location</label>
+                    <input type="text" id="location" name="location">
+                </div>
 
-        <!-- job title -->
-        <div class="inputs">
-          <span class="err" id="err-job-title">Job Title Required </span>
-          <label for="job-title">Job Title:</label>
-          <input type="text" id="job-title" name="jobTitle">
+                <!-- part or full time -->
+                <div class="inputs">
+                    <span class="err" id="err-type">Part or Full time
+                        Required</span>
+                    <label for="part-time">Part Time</label>
+                    <input type="checkbox" id="part-time" name="method"
+                        value="Part Time">
+
+                    <label for="full-time">Full Time</label>
+                    <input type="checkbox" id="full-time" name="method"
+                        value="Full Time">
+                </div>
+
+                <!-- Internship or Job -->
+                <div class="inputs">
+
+                    <label for="internship-yes">Internship</label>
+                    <input type="checkbox" id="internship-yes"
+                        name="internMethod" value="Yes">
+
+                    <label for="job-yes">Job</label>
+                    <input type="checkbox" id="job-yes" name="internMethod"
+                        value="No">
+                </div>
+
+                <!-- date expires -->
+                <div class="inputs">
+                    <span class="err" id="err-exp">Expiration Date
+                        Required</span>
+                    <!-- Making sure expiration date displays on the table as "Apply By" -->
+                    <label for="exp-date">Apply By</label>
+                    <input type="date" id="exp-date" name="expDate">
+                </div>
+
+                <!-- application url -->
+                <div class="inputs">
+                    <span class="err" id="err-app-url">URL must start with
+                        https://</span>
+                    <label for="app-url">Application URL (must have
+                        "https://www.")</label>
+                    <input type="text" id="app-url" name="appUrl">
+                </div>
+
+                <button type="submit" id="submit-button">Post Job</button>
+            </fieldset>
+            <!-- footer -->
+            <%- include("partials/footer.ejs") %>
+            <!-- button to navigate to admin data -->
+            <a href="/admin-data" id="data-button">Admin Data</a>
         </div>
-
-        <!-- Company name -->
-        <div class="inputs">
-          <span class="err" id="err-company-name">Company Name Required</span>
-          <label for="company-name">Company Name:</label>
-          <input type="text" id="company-name" name="companyName">
-        </div>
-
-        <!-- Trade area -->
-        <div class="inputs">
-          <span class="err" id="err-trade-area">Trade Program Required </span>
-          <label for="trade-area">Trade Area</label>
-          <select id="trade-area" name="tradeArea">
-            <option value="none">Choose a trade</option>
-            <option value="welding">Welding</option>
-            <option value="automotive">Automotive</option>
-            <option value="carpentry">Carpentry</option>
-            <option value="manufacturing">Manufacturing</option>
-            <option value="mechatronics">Mechatronics</option>
-          </select>
-        </div>
-
-        <!-- location -->
-        <div class="inputs">
-          <span class="err" id="err-location">Location Required</span>
-          <label for="location">Location</label>
-          <input type="text" id="location" name="location">
-        </div>
-
-        <!-- part or full time -->
-        <div class="inputs">
-          <span class="err" id="err-type">Part or Full time Required</span>
-          <label for="part-time">Part Time</label>
-          <input type="checkbox" id="part-time" name="method" value="Part Time">
-
-          <label for="full-time">Full Time</label>
-          <input type="checkbox" id="full-time" name="method" value="Full Time">
-        </div>
-
-        <!-- Internship or Job -->
-        <div class="inputs">
-
-          <label for="internship-yes">Internship</label>
-          <input type="checkbox" id="internship-yes" name="internMethod" value="Yes">
-
-          <label for="job-yes">Job</label>
-          <input type="checkbox" id="job-yes" name="internMethod" value="No">
-        </div>
+    </form>
 
 
-
-
-        <!-- date expires -->
-        <div class="inputs">
-          <span class="err" id="err-exp">Expiration Date Required</span>
-          <label for="exp-date">Expiration date</label>
-          <input type="date" id="exp-date" name="expDate">
-        </div>
-
-        <!-- application url -->
-        <div class="inputs">
-          <span class="err" id="err-app-url">URL must start with https://</span>
-          <label for="app-url">Application URL (must have "https://www.")</label>
-          <input type="text" id="app-url" name="appUrl">
-        </div>
-
-        <button type="submit" id="submit-button">Post Job</button>
-      </fieldset>
-
-      <%- include("partials/footer.ejs") %>
-      <a href="/admin-data" id="data-button">Admin Data</a>
-    </div>
-  </form>
-
-    
 </body>
 
 </html>
