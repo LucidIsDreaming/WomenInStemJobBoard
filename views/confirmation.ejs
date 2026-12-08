@@ -2,54 +2,76 @@
 <html lang="en">
 
 <head>
-  <%- include("partials/head.ejs") %>
-  <link rel="stylesheet" href="styles/confirm.css">
+    <!-- header -->
+    <%- include("partials/head.ejs") %><!-- stylesheet -->
+    <link rel="stylesheet" href="styles/confirm.css">
 
 </head>
 <!-- confirmation page -->
+<!-- displays info submitted from the job posting form  -->
 
 <body>
-  <h1>Job Posted!</h1>
+    <h1>Job Posted!</h1>
 
-  <table id="confirm-table" class="display" style="width: 100%">
-    <thead>
-      <tr>
-        <th>Job Title</th>
-        <th>Company</th>
-        <th>Trade Area</th>
-        <th>Location</th>
-        <th>Part time or Full time</th>
-        <th>Internship</th>
-        <th>Expiration Date</th>
-        <th>URL</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><%= job.jobTitle %></td>
-        <td><%= job.companyName %></td>
-        <td><%= job.tradeArea %></td>
-        <td><%= job.location %></td>
-        <td><%= job.method %></td>
-        <td><%=job.internMethod %></td>
-        <td><%= job.expDate %></td>
-        <td><%= job.appUrl %></td>
-      </tr>
-    </tbody>
-  </table>
+    <!-- table displays the information -->
+    <table id="confirm-table" class="display" style="width: 100%">
+        <thead>
+            <!-- table columns -->
+            <tr>
+                <th>Job Title</th>
+                <th>Company</th>
+                <th>Trade Area</th>
+                <th>Location</th>
+                <th>Part time or Full time</th>
+                <th>Internship</th>
+                <th>Apply By</th>
+                <th>URL</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- displaying the information from the form using ejs -->
+            <tr>
+                <td>
+                    <%= job.jobTitle %>
+                </td>
+                <td>
+                    <%= job.companyName %>
+                </td>
+                <td>
+                    <%= job.tradeArea %>
+                </td>
+                <td>
+                    <%= job.location %>
+                </td>
+                <td>
+                    <%= job.method %>
+                </td>
+                <td>
+                    <%= job.internMethod %>
+                </td>
+                <td>
+                    <%= job.expDate %>
+                </td>
+                <td>
+                    <%= job.appUrl %>
+                </td>
+            </tr>
+        </tbody>
+    </table>
 
-  <script>
-    new DataTable('#confirm-table', {
-      responsive: true,
-      order: [
-        [6, 'desc']
-      ]
-    });
-  </script>
-
-  <a href="/admin-data" class="confirm-button">See Recent Admin Data</a>
-
-  <%- include("partials/footer.ejs") %>
+    <script>
+        new DataTable('#confirm-table', {
+            responsive: true,
+            // Sort by expiration date in descending order
+            order: [
+                [6, 'desc']
+            ]
+        });
+    </script>
+    <!-- button to navigate to admin-data to view all posted jobs  -->
+    <a href="/admin-data" class="confirm-button">See Recent Admin Data</a>
+    <!-- footer -->
+    <%- include("partials/footer.ejs") %>
 </body>
 
 </html>

@@ -22,7 +22,7 @@ body {
 }
 
 .image-layer h1,
-.image-layer h3 {
+.image-layer h2 {
   color: white;
 }
 
@@ -45,7 +45,7 @@ body {
   color: black;
 }
 
-#apply-button {
+.apply-button {
   background-color: green;
   color: white;
   text-decoration: none;

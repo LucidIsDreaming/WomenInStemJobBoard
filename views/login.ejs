@@ -2,35 +2,45 @@
 <html lang="en">
 
 <head>
-  <%- include("partials/head.ejs") %>
-  <link rel="icon" href="images/favicon.png">
-  <script src="scripts/login.js" defer></script>
-  <link rel="stylesheet" href="styles/admin.css">
+    <!-- header -->
+    <%- include("partials/head.ejs") %><!-- favicon -->
+    <link rel="icon" href="images/favicon.png">
+    <!-- js for login validation -->
+    <script src="scripts/login.js" defer></script>
+    <!-- stylesheet -->
+    <link rel="stylesheet" href="styles/admin.css">
 </head>
 
 <body>
-  <div id="main">
-    <div id="header">
-      <h1>Administration Log In</h1>
+    <div id="main">
+        <div id="header">
+            <!-- login page  -->
+            <h1>Administration Log In</h1>
+
+        </div>
+        <!-- Display an error message if the server returns a login error -->
+        <% if (error) { %>
+        <p class="login-error">
+            <%= error %>
+        </p>
+
+        
+        <% } %>
+        <!-- login using credentials (only availble to administrators or those allowed by administrators) -->
+        <form action="/login" method="post">
+            <!-- required username -->
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" required>
+            <!-- required password  -->
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" required>
+
+            <button type="submit">Log In</button>
+        </form>
 
     </div>
-    <% if (error) { %>
-    <p class="login-error"><%= error %></p>
-    <% } %>
-
-    <form action="/login" method="post">
-      <label for="username">Username</label>
-      <input type="text" id="username" name="username" required>
-
-      <label for="password">Password</label>
-      <input type="password" id="password" name="password" required>
-
-      <button type="submit">Log In</button>
-    </form>
-
-  </div>
-
-  <a href="/" class="home-button">Home Page</a>
+    <!-- button to navigate to home page -->
+    <a href="/" class="home-button">Home Page</a>
 </body>
 
 </html>

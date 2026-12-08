@@ -1,57 +1,62 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <%- include("partials/head.ejs") %>
-
+  <!-- header -->
+    <%- include("partials/head.ejs") %>
 </head>
-
 <!-- admin data  -->
-
+ <!-- this page contains all the jobs postings and will be available only if logged in -->
 <body>
-  <h1>Jobs Posted History</h1>
+    <h1>Jobs Poste History</h1><!-- table  -->
+    <table id="jobs-table" class="display">
+        <thead>
+            <tr> <!-- table will contain these columns -->
+                <th>Job Title</th>
+                <th>Company</th>
+                <th>Trade Area</th>
+                <th>Location</th>
+                <th>Part time or full time</th>
+                <th>Internship</th>
+                <th>Apply By</th>
+                <th>Application URL</th>
+            </tr>
+        </thead>
+        <tbody>
+          <!-- for each job in the table -->
+            <% jobs.forEach(job => { %>
+              <!-- creating a new row for each job posting -->
+              <tr>
+                
+                <td><%= job.jobTitle %></td>
 
+                <td> <%= job.companyName %></td>
 
-  <table id="jobs-table" class="display">
-    <thead>
-      <tr>
-        <th>Job Title</th>
-        <th>Company</th>
-        <th>Trade Area</th>
-        <th>Location</th>
-        <th>Part time or full time</th>
-        <th>Internship</th>
-        <th>Expiration Date</th>
-        <th>Application URL</th>
-      </tr>
-    </thead>
-    <tbody>
-      <% jobs.forEach(job => { %>
-      <tr>
-        <td><%= job.jobTitle %></td>
-        <td><%= job.companyName %></td>
-        <td><%= job.tradeArea %></td>
-        <td><%= job.location %></td>
-        <td><%= job.method %></td>
-        <td><%= job.internMethod %></td>
-        <td><%= job.expDate.toLocaleDateString() %></td>
-        <td><%= job.appUrl %></td>
+                <td> <%= job.tradeArea %></td>
 
-      </tr>
-      <% }); %>
-    </tbody>
-  </table>
+                <td> <%= job.location %></td>
 
-  <script>
-    new DataTable('#jobs-table', {
-      responsive: true,
-      order: [
-        [6, 'desc']
-      ]
-    });
-  </script>
+                <td> <%= job.method %></td>
 
- <%- include("partials/footer.ejs") %>
+                <td><%= job.internMethod %></td>
+
+                <td> <%= job.expDate.toLocaleDateString() %></td>
+
+                <td> <%= job.appUrl %></td>
+            </tr>
+            <% }); %>
+        </tbody>
+    </table>
+    <script>
+      // for sorting and pagination 
+        new DataTable('#jobs-table', {
+            responsive: true,
+            // sort by expiration date in descending order 
+            order: [
+                [6, 'desc']
+            ]
+        });
+    </script>
+    <!-- footer -->
+    <%- include("partials/footer.ejs") %>
 </body>
-
 </html>
