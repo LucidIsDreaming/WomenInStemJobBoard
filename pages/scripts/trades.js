@@ -20,7 +20,24 @@ document.getElementById("job-form").onsubmit = () => {
         // return error
         document.getElementById("err-company-name").style.display = "block";
         isValid = false;
+
     }
+    // validation for employment type area 
+    let methodSelected = false;
+    let methodButtons = document.getElementsByName("internMethod");
+    for (let i=0; i<methodButtons.length; i++){
+        if(methodButtons[i].checked){
+            methodSelected = true;
+        }
+    }
+
+    if (!methodSelected) {
+     document.getElementById("err-job-type").style.display = "block";
+    isValid = false;
+    } else{
+        document.getElementById("err-job-type").style.display = "none";
+    }
+    
 
     // validation for trade area 
     let program = document.getElementById("trade-area").value;

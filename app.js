@@ -59,7 +59,7 @@ app.get('/', async (req, res) => {
     try {
         // Fetch all orders from the database, newest first
         const jobs = await pool.query('SELECT * FROM jobs ORDER BY timestamp DESC');
-        console.log(jobs[0]);
+        
         res.render('home', { jobs: jobs[0] });
 
 
@@ -125,7 +125,7 @@ app.post('/submit-job', requireLogin, async (req, res) => {
 
         const job = req.body;
         job['timestamp'] = new Date();
-        console.log(job);
+        
         // SQL statement with placeholders for submitted job data
         const sql = `INSERT INTO jobs (jobTitle, companyName, tradeArea, location, method, internMethod, expDate, appUrl)
    VALUES(?, ?, ?, ?, ?, ?, ?, ?)`;
@@ -175,5 +175,5 @@ app.get('/admin-data', requireLogin, async (req, res) => {
 
 // Start the server and listen on the specified port 
 app.listen(PORT, () => {
-    console.log(`Server is running at http://localhost:${PORT}`);
+    PORT;
 }); 
