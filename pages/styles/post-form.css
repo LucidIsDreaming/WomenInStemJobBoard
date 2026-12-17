@@ -13,6 +13,13 @@
 }
 
 
+.form-error{
+    color: red;
+    text-align: center;
+    font-weight: bold;
+}
+
+
 #timeType {
     font-size: 20px;
     font-weight: 600px;
