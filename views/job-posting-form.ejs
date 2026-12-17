@@ -21,6 +21,15 @@
         <div id="form-body">
             <fieldset>
 
+        <!-- Display an error message if the server returns a form submission error -->
+        <% if (error) { %>
+            <p class="form-error">
+                <%= error %>
+            </p>
+
+        
+        <% } %>
+
                 <legend>Create a job Post</legend>
 
 

@@ -29,6 +29,9 @@ app.use(session({
 
 // middleware for routes requiring a login
 function requireLogin(req, res, next) {
+
+    res.set('Cache-Control', 'no-store');
+
     if (req.session.loggedIn) {
         next();
     } else {
@@ -104,7 +107,7 @@ app.get('/logout', (req, res) => {
 app.get('/post-form', requireLogin, (req, res) => {
 
 
-    res.render('job-posting-form');
+    res.render('job-posting-form', { error: null });
 
 });
 
@@ -112,7 +115,7 @@ app.get('/post-form', requireLogin, (req, res) => {
 app.get('/confirmation', requireLogin, (req, res) => {
 
 
-    res.render('confirmation');
+    res.render('job-posting-form', {error: 'No job form was submitted, please try again'});
 
 });
 
