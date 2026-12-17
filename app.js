@@ -54,8 +54,8 @@ app.set('view engine', 'ejs');
 // res: allows us to send back a response to the client
 app.get('/', async (req, res) => {
     try {
-        // Fetch all orders from the database, newest first
-        const jobs = await pool.query('SELECT * FROM jobs ORDER BY timestamp DESC');
+        // Fetch all jobs from the database, newest first
+        const jobs = await pool.query('SELECT * FROM jobs WHERE expDate >= CURDATE() ORDER BY timestamp DESC');
         
         res.render('home', { jobs: jobs[0] });
 
