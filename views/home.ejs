@@ -92,10 +92,8 @@
     <script>
       const table = new DataTable('#home-table', {
         responsive: true,
-        // display by expiration date, showing the ones exiring soon first  
-        order: [
-          [6, 'asc']
-        ]
+        // display newest posted jobs first
+        order: []
       });
 
       document.getElementById('trades').addEventListener('change', function() {

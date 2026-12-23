@@ -74,7 +74,7 @@ app.get('/', async (req, res) => {
 
 // login page 
 app.get('/login', (req, res) => {
-    res.render('login', { error: null });
+    res.render('login', { error: null ,username:''});
 
 });
 
@@ -91,7 +91,7 @@ app.post('/login', (req, res) => {
         res.redirect('/post-form');
     } else {
         // if the values do not match, display this message and do not log them in 
-        res.render('login', { error: 'Invalid username or password.' });
+        res.render('login', { error: 'Invalid username or password.',username:username });
     }
 });
 
